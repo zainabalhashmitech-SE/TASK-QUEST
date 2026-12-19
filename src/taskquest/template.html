@@ -1,0 +1,144 @@
+<div class="tq-app" data-tq>
+  <aside class="tq-sidebar" aria-label="Main navigation">
+    <div class="tq-brand">
+      <div class="tq-brand-mark" aria-hidden="true"><span data-icon="shield"></span></div>
+      <div>
+        <div class="tq-brand-name">TASK QUEST</div>
+        <div class="tq-brand-tag">Turn Your Tasks Into Achievements!</div>
+      </div>
+    </div>
+
+    <nav class="tq-nav">
+      <button type="button" class="tq-nav-link is-active" data-action="nav" data-view="dashboard">
+        <span data-icon="dashboard"></span><span>Dashboard</span>
+      </button>
+      <button type="button" class="tq-nav-link" data-action="nav" data-view="tasks">
+        <span data-icon="tasks"></span><span>My Tasks</span>
+        <span class="tq-nav-badge" data-slot="nav-tasks-badge" hidden></span>
+      </button>
+      <button type="button" class="tq-nav-link" data-action="nav" data-view="mystery">
+        <span data-icon="dice"></span><span>Mystery Quest</span>
+      </button>
+      <button type="button" class="tq-nav-link" data-action="nav" data-view="focus">
+        <span data-icon="timer"></span><span>Focus Mode</span>
+      </button>
+      <button type="button" class="tq-nav-link" data-action="nav" data-view="achievements">
+        <span data-icon="trophy"></span><span>Achievements</span>
+        <span class="tq-nav-badge tq-nav-badge--soft" data-slot="nav-ach-badge"></span>
+      </button>
+      <button type="button" class="tq-nav-link" data-action="nav" data-view="progress">
+        <span data-icon="progress"></span><span>Progress</span>
+      </button>
+    </nav>
+
+    <div class="tq-sidebar-level" data-slot="sidebar-level"></div>
+  </aside>
+  <div class="tq-scrim" data-action="close-sidebar"></div>
+
+  <div class="tq-main">
+    <header class="tq-topbar">
+      <button type="button" class="tq-icon-btn tq-menu-btn" data-action="open-sidebar" aria-label="Open menu">
+        <span data-icon="menu"></span>
+      </button>
+      <div class="tq-topbar-title">
+        <h1 data-slot="page-title">Dashboard</h1>
+        <p data-slot="page-sub">Your academic quest at a glance</p>
+      </div>
+      <div class="tq-topbar-actions">
+        <div class="tq-xp-chip" title="Total XP">
+          <span data-icon="zap"></span><span data-xp-counter>0</span><span>XP</span>
+        </div>
+        <div class="tq-notify">
+          <button type="button" class="tq-icon-btn" data-action="toggle-alerts" aria-label="Deadline alerts" aria-expanded="false">
+            <span data-icon="bell"></span>
+            <span class="tq-count-dot" data-slot="alert-count" hidden></span>
+          </button>
+          <div class="tq-alerts-panel" data-slot="alerts-panel" hidden></div>
+        </div>
+        <button type="button" class="tq-btn tq-btn--primary" data-action="new-task">
+          <span data-icon="plus"></span><span class="tq-hide-sm">New Task</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="tq-content">
+      <section class="tq-view is-active" data-view-panel="dashboard" aria-label="Dashboard"></section>
+      <section class="tq-view" data-view-panel="tasks" aria-label="My Tasks"></section>
+      <section class="tq-view" data-view-panel="mystery" aria-label="Mystery Quest"></section>
+      <section class="tq-view" data-view-panel="focus" aria-label="Focus Mode"></section>
+      <section class="tq-view" data-view-panel="achievements" aria-label="Achievements"></section>
+      <section class="tq-view" data-view-panel="progress" aria-label="Progress"></section>
+    </main>
+  </div>
+
+  <div class="tq-modal" data-modal="task" hidden>
+    <div class="tq-modal-backdrop" data-action="close-modal"></div>
+    <form class="tq-modal-card" data-form="task" novalidate role="dialog" aria-modal="true" aria-labelledby="tq-task-title">
+      <header class="tq-modal-head">
+        <div>
+          <h2 id="tq-task-title" data-slot="task-modal-title">New task</h2>
+          <p data-slot="task-modal-sub">Every completed task earns you XP.</p>
+        </div>
+        <button type="button" class="tq-icon-btn" data-action="close-modal" aria-label="Close"><span data-icon="x"></span></button>
+      </header>
+
+      <label class="tq-field">
+        <span class="tq-label">Task title</span>
+        <input class="tq-input" name="title" maxlength="100" autocomplete="off" placeholder="e.g. Finish chemistry lab report" />
+        <small class="tq-error" data-error="title"></small>
+      </label>
+
+      <label class="tq-field">
+        <span class="tq-label">Description <em>(optional)</em></span>
+        <textarea class="tq-input" name="description" rows="3" maxlength="500" placeholder="Notes, chapters, links…"></textarea>
+        <small class="tq-error" data-error="description"></small>
+      </label>
+
+      <label class="tq-field">
+        <span class="tq-label">Due date &amp; time</span>
+        <input class="tq-input" type="datetime-local" name="due" />
+        <small class="tq-error" data-error="due"></small>
+      </label>
+
+      <fieldset class="tq-field">
+        <legend class="tq-label">Difficulty</legend>
+        <div class="tq-diff-picker">
+          <label class="tq-diff-option tq-diff-option--easy">
+            <input type="radio" name="difficulty" value="easy" />
+            <span><strong>Easy</strong><small>+10 XP</small></span>
+          </label>
+          <label class="tq-diff-option tq-diff-option--medium">
+            <input type="radio" name="difficulty" value="medium" />
+            <span><strong>Medium</strong><small>+20 XP</small></span>
+          </label>
+          <label class="tq-diff-option tq-diff-option--hard">
+            <input type="radio" name="difficulty" value="hard" />
+            <span><strong>Hard</strong><small>+30 XP</small></span>
+          </label>
+        </div>
+        <small class="tq-error" data-error="difficulty"></small>
+        <small class="tq-hint" data-slot="diff-locked" hidden>Difficulty is locked because this task's XP has already been awarded.</small>
+      </fieldset>
+
+      <footer class="tq-modal-foot">
+        <button type="button" class="tq-btn tq-btn--ghost" data-action="close-modal">Cancel</button>
+        <button type="submit" class="tq-btn tq-btn--primary" data-slot="task-submit">Add task</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="tq-modal" data-modal="confirm" hidden>
+    <div class="tq-modal-backdrop" data-action="close-modal"></div>
+    <div class="tq-modal-card tq-modal-card--sm" role="alertdialog" aria-modal="true" aria-labelledby="tq-confirm-title">
+      <div class="tq-confirm-icon"><span data-icon="trash"></span></div>
+      <h2 id="tq-confirm-title">Delete this task?</h2>
+      <p class="tq-confirm-text" data-slot="confirm-text"></p>
+      <footer class="tq-modal-foot">
+        <button type="button" class="tq-btn tq-btn--ghost" data-action="close-modal">Keep it</button>
+        <button type="button" class="tq-btn tq-btn--danger" data-action="confirm-delete">Delete task</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="tq-toasts" data-slot="toasts" aria-live="polite"></div>
+</div>
