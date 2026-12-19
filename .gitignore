@@ -16,6 +16,7 @@ dist-ssr/
 .tanstack/
 .nitro/
 .vercel/
+.netlify/
 coverage/
 
 # Local configuration and secrets
